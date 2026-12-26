@@ -25,7 +25,7 @@ import { gifts, question } from "../data/regalos.js";
     </div>
 
     <div class="my-6 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 sm:text-sm">
-      <p>Ejemplos · Precios orientativos</p>
+      <p>{gifts.length === 1 ? "Precio orientativo" : "Precios orientativos"}</p>
       <p id="availability" class="font-medium" role="status"></p>
       <button id="retry" class="cursor-pointer font-semibold underline" hidden>Volver a intentar</button>
       <noscript>Activa JavaScript para consultar y marcar los regalos.</noscript>
@@ -34,24 +34,24 @@ import { gifts, question } from "../data/regalos.js";
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {gifts.map((gift) => (
         <article
-          class="gift flex flex-col overflow-hidden rounded-lg border border-gray-300 shadow-sm transition-shadow hover:shadow-md"
+          class="gift group flex flex-col overflow-hidden rounded-lg border border-gray-300 shadow-sm transition-shadow hover:shadow-md md:only:col-span-full md:only:flex-row"
           data-id={gift.id}
           aria-labelledby={gift.id}
         >
-          <div class="relative border-b border-gray-200 bg-white/70">
-            <img class="h-64 w-full object-contain px-6 py-7 mix-blend-multiply xl:h-72"
+          <div class="relative flex items-center border-b border-gray-200 bg-white/70 md:group-only:w-2/5 md:group-only:shrink-0 md:group-only:border-r md:group-only:border-b-0">
+            <img class="h-64 w-full object-contain px-6 py-7 mix-blend-multiply xl:h-72 md:group-only:h-auto md:group-only:max-h-96 md:group-only:p-10"
               src={gift.image} alt={`${gift.brand} ${gift.title}`} width="640" height="620" />
             <span data-badge class="absolute left-4 top-4 rounded-md bg-black px-3 py-1 text-xs font-medium uppercase tracking-wide text-white" hidden></span>
           </div>
-          <div class="@container flex grow flex-col p-5 xl:p-7">
+          <div class="@container flex grow flex-col p-5 xl:p-7 md:group-only:p-8 lg:group-only:p-12">
             <p class="mb-1 text-sm uppercase tracking-widest text-gray-600">{gift.brand}</p>
             <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-              <h2 id={gift.id} class="text-2xl @2xs:text-3xl">{gift.title}</h2>
+              <h2 id={gift.id} class="text-2xl text-balance @2xs:text-3xl @lg:text-4xl">{gift.title}</h2>
               <p class="text-xl font-semibold tabular-nums whitespace-nowrap">{gift.price}</p>
             </div>
             <p class="mt-3 grow leading-relaxed text-gray-600">{gift.description}</p>
             {gift.note && (
-              <p class="mt-4 font-medium"><span class="highlight-multiline">{gift.note}</span></p>
+              <p class="mt-4 font-semibold"><span class="highlight-multiline">{gift.note}</span></p>
             )}
             <div class="mt-7 flex flex-wrap items-center justify-between gap-3">
               <Link href={gift.url} external variant="inline" class="py-2 font-medium">Ver en tienda ↗</Link>

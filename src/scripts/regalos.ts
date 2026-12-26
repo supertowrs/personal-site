@@ -28,7 +28,9 @@ function render(states: GiftList) {
     button.textContent = { available: "Lo he comprado", taken: "Ya está cogido", mine: "Deshacer" }[state];
     if (state === "available") available++;
   }
-  availability.textContent = `${available} de ${cards.length} disponibles`;
+  availability.textContent = cards.length === 1
+    ? (available ? "Disponible" : "Cogido")
+    : `${available} de ${cards.length} disponibles`;
   retry.hidden = true;
 }
 
