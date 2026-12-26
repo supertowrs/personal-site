@@ -2,16 +2,19 @@
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
+  noindex?: boolean;
 }
-const { title = 'Personal Site', description = 'Just getting started' } = Astro.props as Props;
+const { title = 'Personal Site', description = 'Just getting started', lang = "en", noindex = false } = Astro.props;
 import "../styles/global.css";
 ---
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>

@@ -1,5 +1,11 @@
 # Astro Starter Kit: Minimal
 
+## Gift list
+
+The public, unlisted page lives at `/regalos`. Edit `src/data/regalos.js` to change the question, products, prices and store links. Keep existing IDs when updating items. Use a fresh ID for a new gift and place its photo under `public/img/regalos/`. Prices are maintained manually.
+
+Run `vercel dev` for the page and API together. For development, use a separate private Vercel Blob store with an initial `regalos.json` containing `{}`. Set `BLOB_READ_WRITE_TOKEN` and `GIFT_ANSWER` in the server environment. Never reset an existing store when editing the list. Production limits POST requests to `/api/regalos` to 10 per IP every five minutes.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```
