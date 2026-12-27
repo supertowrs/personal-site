@@ -17,7 +17,7 @@ export const gifts = [
     title: "Flipper Zero",
     brand: "Flipper Devices",
     description: "Un dispositivo de bolsillo para experimentar con electrónica, tarjetas NFC y mandos por infrarrojos.",
-    note: "La tarjeta microSD se vende por separado.",
+    note: "No necesito tarjeta microSD.",
     price: 179,
     image: "/img/regalos/flipper-zero.webp",
     url: "https://flipper.net/products/flipper-zero",
