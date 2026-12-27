@@ -61,7 +61,6 @@ export const gifts = [
     price: { min: 49780, max: 51780 },
     image: "/img/regalos/tesla-model-y-premium.webp",
     url: "https://www.tesla.com/es_es/modely/design#overview",
-    justForFun: true,
   },
   {
     id: "yamaha-xmax-125",
@@ -72,6 +71,5 @@ export const gifts = [
     price: 5499,
     image: "/img/regalos/yamaha-xmax-125.webp",
     url: "https://www.yamaha-motor.eu/es/es/scooters/sport/pdp/xmax-125/",
-    justForFun: true,
   },
 ];
