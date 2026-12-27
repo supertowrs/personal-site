@@ -32,4 +32,14 @@ export const gifts = [
     image: "/img/regalos/stream-deck-mini.webp",
     url: "https://www.amazon.es/dp/B07DYRS1WH",
   },
+  {
+    id: "guantes-pesas",
+    title: "Guantes para pesas",
+    brand: "Gimnasio",
+    description: "Un par de guantes para protegerme las manos al entrenar con barras y mancuernas.",
+    note: "De hombre. Me vale cualquier marca y cualquier tienda.",
+    price: { min: 9.5, max: 22.95 },
+    image: "/img/regalos/guantes-pesas.webp",
+    url: "https://gymbeam.es/guantes-para-levantamiento-de-pesas",
+  },
 ];
