@@ -1,7 +1,15 @@
 type GiftState = "available" | "taken" | "mine";
 type GiftList = Record<string, GiftState>;
 
-const cards = document.querySelectorAll<HTMLElement>(".gift");
+const list = document.querySelector<HTMLElement>("#gift-list")!;
+const cards = Array.from(list.querySelectorAll<HTMLElement>(".gift"));
+const controls = document.querySelector<HTMLElement>("#price-controls")!;
+const budgets = controls.querySelectorAll<HTMLButtonElement>("[data-limit]");
+const minPrice = controls.querySelector<HTMLInputElement>("#min-price")!;
+const maxPrice = controls.querySelector<HTMLInputElement>("#max-price")!;
+const order = controls.querySelector<HTMLSelectElement>("#price-order")!;
+const priceError = controls.querySelector<HTMLElement>("#price-error")!;
+const noResults = document.querySelector<HTMLElement>("#no-results")!;
 const availability = document.querySelector<HTMLElement>("#availability")!;
 const retry = document.querySelector<HTMLButtonElement>("#retry")!;
 const dialog = document.querySelector<HTMLDialogElement>("#confirm-gift")!;
@@ -14,8 +22,71 @@ const cancel = form.querySelector<HTMLButtonElement>("#cancel")!;
 let selected: HTMLElement;
 let refreshRequest: AbortController | undefined;
 
+function updateAvailability() {
+  if (!retry.hidden || !cards[0]?.dataset.state) return;
+  const visible = cards.filter(card => !card.hidden);
+  const available = visible.filter(card => card.dataset.state === "available").length;
+  if (visible.length === 0) availability.textContent = "";
+  else if (visible.length === 1) availability.textContent = available ? "Disponible" : "Cogido";
+  else availability.textContent = `${available} de ${visible.length} disponibles`;
+}
+
+function readPrice(value: string, fallback: number) {
+  const text = value.trim();
+  if (!text) return fallback;
+  // Accept both Spanish amounts (1.800,50) and decimal points from mobile keyboards.
+  if (/^\d{1,3}(\.\d{3})+(,\d{0,2})?$/.test(text)) {
+    return Number(text.replaceAll(".", "").replace(",", "."));
+  }
+  return /^\d+([.,]\d{0,2})?$/.test(text) ? Number(text.replace(",", ".")) : NaN;
+}
+
+function filterPrices() {
+  const min = readPrice(minPrice.value, 0);
+  const max = readPrice(maxPrice.value, Infinity);
+  for (const button of budgets) {
+    const active = min === 0 && max === readPrice(button.dataset.limit!, Infinity);
+    button.setAttribute("aria-pressed", String(active));
+  }
+
+  minPrice.ariaInvalid = String(Number.isNaN(min) || min > max);
+  maxPrice.ariaInvalid = String(Number.isNaN(max) || min > max);
+  if (Number.isNaN(min) || Number.isNaN(max) || min > max) {
+    priceError.textContent = min > max
+      ? "El precio mínimo no puede superar al máximo."
+      : "Escribe un precio de 0 € o más con un máximo de dos decimales.";
+    noResults.hidden = true;
+    return;
+  }
+  priceError.textContent = "";
+  for (const card of cards) {
+    card.hidden = Number(card.dataset.max) < min || Number(card.dataset.min) > max;
+  }
+  noResults.hidden = cards.some(card => !card.hidden);
+  updateAvailability();
+}
+
+function setBudget(limit = "") {
+  minPrice.value = "";
+  maxPrice.value = limit;
+  filterPrices();
+}
+
+for (const button of budgets) {
+  button.addEventListener("click", () => setBudget(button.dataset.limit));
+}
+noResults.querySelector("button")!.addEventListener("click", () => {
+  setBudget();
+  budgets[0].focus();
+});
+minPrice.addEventListener("input", filterPrices);
+maxPrice.addEventListener("input", filterPrices);
+order.addEventListener("change", () => {
+  list.append(...(order.value === "desc" ? [...cards].reverse() : cards));
+});
+controls.hidden = false;
+
 function render(states: GiftList) {
-  let available = 0;
   for (const card of cards) {
     const state = states[card.dataset.id!];
     if (!state) throw new Error("Missing gift status");
@@ -26,12 +97,9 @@ function render(states: GiftList) {
     badge.textContent = state === "mine" ? "Lo has cogido tú" : "Cogido";
     button.disabled = state === "taken";
     button.textContent = { available: "Lo he comprado", taken: "Ya está cogido", mine: "Deshacer" }[state];
-    if (state === "available") available++;
   }
-  availability.textContent = cards.length === 1
-    ? (available ? "Disponible" : "Cogido")
-    : `${available} de ${cards.length} disponibles`;
   retry.hidden = true;
+  updateAvailability();
 }
 
 async function refresh() {

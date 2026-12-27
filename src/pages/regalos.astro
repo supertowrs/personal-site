@@ -5,6 +5,12 @@ import Footer from "../components/Footer.astro";
 import Link from "../components/Link.astro";
 import { gifts, question } from "../data/regalos.js";
 
+const sortedGifts = gifts.map(({ price, ...gift }) => ({
+  ...gift,
+  min: typeof price === "number" ? price : price.min,
+  max: typeof price === "number" ? price : price.max,
+})).sort((a, b) => a.min - b.min);
+
 const euros = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "EUR",
@@ -31,18 +37,61 @@ const euros = new Intl.NumberFormat("es-ES", {
       </p>
     </div>
 
-    <div class="my-6 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 sm:text-sm">
+    <div id="price-controls" hidden class="mt-6 flex flex-wrap items-center gap-3 lg:gap-6">
+      <div role="group" aria-label="Presupuesto" class="grid w-full grid-cols-2 gap-2 min-[375px]:flex lg:w-auto">
+        {["", 25, 100, 200].map(limit => (
+          <button type="button" class="budget" data-limit={limit} aria-pressed={!limit}>
+            {limit ? `Hasta ${limit} €` : "Todos"}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex w-full items-center gap-2 sm:flex-1 lg:w-auto lg:flex-none">
+        <label class="price-field">
+          <span class="sr-only">Precio mínimo en euros</span>
+          <input id="min-price" inputmode="decimal" placeholder="Mínimo" autocomplete="off" aria-describedby="price-error" />
+          <span aria-hidden="true">€</span>
+        </label>
+        <span aria-hidden="true" class="text-gray-500">–</span>
+        <label class="price-field">
+          <span class="sr-only">Precio máximo en euros</span>
+          <input id="max-price" inputmode="decimal" placeholder="Máximo" autocomplete="off" aria-describedby="price-error" />
+          <span aria-hidden="true">€</span>
+        </label>
+      </div>
+
+      <label class="relative ml-auto w-full sm:w-auto">
+        <span class="sr-only">Ordenar por precio</span>
+        <select id="price-order" autocomplete="off" class="min-h-11 w-full cursor-pointer appearance-none rounded-md border border-gray-300 bg-white py-2 pr-8 pl-3 text-sm font-medium hover:border-black">
+          <option value="asc">Más baratos primero</option>
+          <option value="desc">Más caros primero</option>
+        </select>
+        <svg aria-hidden="true" class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="m3 6 5 5 5-5" />
+        </svg>
+      </label>
+      <p class="w-full text-sm text-red-800 empty:hidden" id="price-error" role="alert"></p>
+    </div>
+
+    <div class="my-5 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 sm:text-sm">
       <p>{gifts.length === 1 ? "Precio orientativo" : "Precios orientativos"}</p>
       <p id="availability" class="font-medium" role="status"></p>
       <button id="retry" class="cursor-pointer font-semibold underline" hidden>Volver a intentar</button>
       <noscript>Activa JavaScript para consultar y marcar los regalos.</noscript>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {gifts.map((gift) => (
+    <p id="no-results" role="status" hidden class="py-12 text-center text-lg">
+      No hay regalos en ese rango de precios.
+      <button type="button" class="mt-3 block mx-auto cursor-pointer font-medium underline underline-offset-4">Ver todos</button>
+    </p>
+
+    <div id="gift-list" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {sortedGifts.map((gift) => (
         <article
           class="gift group flex flex-col overflow-hidden rounded-lg border border-gray-300 shadow-sm transition-shadow hover:shadow-md md:only:col-span-full md:only:flex-row"
           data-id={gift.id}
+          data-min={gift.min}
+          data-max={gift.max}
           aria-labelledby={gift.id}
         >
           <div class="relative flex items-center border-b border-gray-200 bg-white/70 md:group-only:w-2/5 md:group-only:shrink-0 md:group-only:border-r md:group-only:border-b-0">
@@ -54,9 +103,7 @@ const euros = new Intl.NumberFormat("es-ES", {
             <div class="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
               <p class="text-sm uppercase tracking-widest text-gray-600">{gift.brand}</p>
               <p class="text-xl font-semibold tabular-nums whitespace-nowrap">
-                {typeof gift.price === "number"
-                  ? euros.format(gift.price)
-                  : euros.formatRange(gift.price.min, gift.price.max)}
+                {gift.min === gift.max ? euros.format(gift.min) : euros.formatRange(gift.min, gift.max)}
               </p>
             </div>
             <h2 id={gift.id} class="text-2xl text-balance @xs:text-3xl @lg:text-4xl">{gift.title}</h2>
@@ -97,6 +144,15 @@ const euros = new Intl.NumberFormat("es-ES", {
 <style>
   @reference "../styles/global.css";
 
+  .budget {
+    @apply min-h-11 grow cursor-pointer rounded-md border border-gray-300 bg-white px-1 text-xs font-medium hover:border-black aria-pressed:border-black aria-pressed:bg-yellow-300 sm:px-3 sm:text-sm;
+  }
+  .price-field {
+    @apply flex min-h-11 min-w-0 flex-1 items-center gap-1 rounded-md border border-gray-300 bg-white px-3 text-gray-600 focus-within:outline-2 focus-within:outline-black lg:w-30;
+  }
+  .price-field input {
+    @apply w-full min-w-0 text-base text-gray-900 outline-none placeholder:text-gray-500;
+  }
   .action {
     @apply min-h-11 cursor-pointer rounded-md bg-black px-3 py-2 text-sm font-medium text-white transition-colors enabled:hover:bg-yellow-300 enabled:hover:text-black disabled:cursor-default disabled:bg-gray-200 disabled:text-gray-700;
   }
