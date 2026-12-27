@@ -42,4 +42,14 @@ export const gifts = [
     image: "/img/regalos/guantes-pesas.webp",
     url: "https://gymbeam.es/guantes-para-levantamiento-de-pesas",
   },
+  {
+    id: "ekiden-2-0-9017751",
+    title: "Zapatillas Ekiden 2.0",
+    brand: "Decathlon",
+    description: "Zapatillas deportivas de hombre en negro con suela blanca.",
+    note: "Talla 43",
+    price: 12.99,
+    image: "/img/regalos/ekiden-2-0.webp",
+    url: "https://www.decathlon.es/es/p/zapatillas-deportivas-ekiden-2-0-hombre-negro-blanco/384506/c1c227m9017751",
+  },
 ];
