@@ -53,16 +53,6 @@ export const gifts = [
     url: "https://www.apple.com/es/shop/buy-giftcard/giftcard",
   },
   {
-    id: "cecotec-bigdry-4000-expert-connected",
-    title: "BigDry 4000 Expert Connected",
-    brand: "Cecotec",
-    description: "Deshumidificador portátil con depósito de 2,5 litros y capacidad para extraer hasta 10 litros de agua al día.",
-    note: "La versión Connected con wifi, para poder controlarlo desde el móvil.",
-    price: 109,
-    image: "/img/regalos/cecotec-bigdry-4000.webp",
-    url: "https://www.amazon.es/dp/B095HJY2JJ",
-  },
-  {
     id: "guantes-pesas",
     title: "Guantes para pesas",
     brand: "Gimnasio",
