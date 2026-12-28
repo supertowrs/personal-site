@@ -23,6 +23,16 @@ export const gifts = [
     url: "https://flipper.net/products/flipper-zero",
   },
   {
+    id: "dji-neo-2",
+    title: "Neo 2",
+    brand: "DJI",
+    description: "Un dron compacto que despega desde la palma de la mano y me sigue mientras graba en 4K.",
+    note: "La versión «Solo el dron» incluye una batería y viene sin mando.",
+    price: 239,
+    image: "/img/regalos/dji-neo-2.webp",
+    url: "https://store.dji.com/es/product/dji-neo-2?set_region=ES&set_lang=es",
+  },
+  {
     id: "elgato-stream-deck-mini",
     title: "Stream Deck Mini",
     brand: "Elgato",
