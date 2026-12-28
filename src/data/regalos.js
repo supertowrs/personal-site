@@ -33,6 +33,16 @@ export const gifts = [
     url: "https://www.amazon.es/dp/B07DYRS1WH",
   },
   {
+    id: "apple-fitness-plus-anual",
+    title: "Apple Fitness+ · 1 año",
+    brand: "Suscripción",
+    description: "Para seguir entrenamientos guiados de fuerza, HIIT y yoga en casa o en el gimnasio.",
+    note: "Con una Apple Gift Card de 80 € puedo activar el plan anual.",
+    price: 79.99,
+    image: "/img/regalos/apple-fitness-plus.webp",
+    url: "https://www.apple.com/es/shop/buy-giftcard/giftcard",
+  },
+  {
     id: "guantes-pesas",
     title: "Guantes para pesas",
     brand: "Gimnasio",
