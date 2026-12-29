@@ -73,6 +73,16 @@ export const gifts = [
     url: "https://www.decathlon.es/es/p/zapatillas-deportivas-ekiden-2-0-hombre-negro-blanco/384506/c1c227m9017751",
   },
   {
+    id: "dobaojia-alfombrilla-80x40-negra",
+    title: "Alfombrilla de escritorio",
+    brand: "DOBAOJIA",
+    description: "Alfombrilla impermeable con base antideslizante y espacio para el teclado y el ratón.",
+    note: "En negro, de 80 × 40 cm.",
+    price: 14.56,
+    image: "/img/regalos/dobaojia-80x40-negra.webp",
+    url: "https://www.amazon.es/dp/B08J7SL1ZV?th=1",
+  },
+  {
     id: "tesla-model-y-premium",
     title: "Model Y Premium",
     brand: "Tesla",
