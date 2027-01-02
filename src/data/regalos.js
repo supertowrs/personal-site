@@ -1,5 +1,3 @@
-export const question = "¿Cómo se llama el perro que le encanta a David?";
-
 // Keep each id stable when updating a gift. A new gift needs a new id.
 export const gifts = [
   {
